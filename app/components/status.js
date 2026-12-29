@@ -3,6 +3,7 @@ import { useState, useEffect, useContext } from "react";
 import { useSession } from "next-auth/react";
 
 import Checkbox from "@mui/material/Checkbox";
+import Tooltip from "@mui/material/Tooltip";
 
 import { requestReserve } from "../lib/fetchers";
 
@@ -101,12 +102,22 @@ export default function Status({ params }) {
     );
   };
 
+  const tooltip = disabled
+    ? "Reserved by another user"
+    : checked
+      ? "Click to unreserve"
+      : "Click to reserve";
+
   return (
-    <Checkbox
-      disabled={disabled}
-      checked={checked}
-      onChange={handleChange}
-      size="small"
-    />
+    <Tooltip title={tooltip}>
+      <span style={{ display: "inline-flex" }}>
+        <Checkbox
+          disabled={disabled}
+          checked={checked}
+          onChange={handleChange}
+          size="small"
+        />
+      </span>
+    </Tooltip>
   );
 }
